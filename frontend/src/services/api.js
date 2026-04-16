@@ -9,8 +9,11 @@ const api = axios.create({
 });
 
 export const formatApiError = (error) => {
-  if (error.response?.data?.message) {
-    return error.response.data.message;
+  const data = error.response?.data;
+  if (data?.message) return data.message;
+  if (data?.detail) {
+    if (typeof data.detail === 'string') return data.detail;
+    if (Array.isArray(data.detail)) return data.detail.map(e => e.msg || JSON.stringify(e)).join(' ');
   }
   return error.message || 'An error occurred';
 };
