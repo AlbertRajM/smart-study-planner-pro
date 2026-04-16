@@ -202,3 +202,183 @@ input:-webkit-autofill:focus {
     animation: none !important;
   }
 }
+
+
+/* ========== Quill Rich Text Editor Dark Theme ========== */
+.rich-text-editor .ql-toolbar.ql-snow {
+  background-color: #1A1A1D;
+  border: 1px solid #27272A;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  padding: 8px 12px;
+}
+
+.rich-text-editor .ql-container.ql-snow {
+  background-color: #050505;
+  border: 1px solid #27272A;
+  border-radius: 0 0 2px 2px;
+  min-height: 220px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #FFFFFF;
+}
+
+.rich-text-editor .ql-editor {
+  min-height: 220px;
+  color: #FFFFFF;
+  line-height: 1.7;
+}
+
+.rich-text-editor .ql-editor.ql-blank::before {
+  color: #71717A;
+  font-style: normal;
+}
+
+/* Toolbar button colors */
+.rich-text-editor .ql-snow .ql-stroke {
+  stroke: #A1A1AA;
+}
+
+.rich-text-editor .ql-snow .ql-fill {
+  fill: #A1A1AA;
+}
+
+.rich-text-editor .ql-snow .ql-picker-label {
+  color: #A1A1AA;
+}
+
+.rich-text-editor .ql-snow .ql-picker-options {
+  background-color: #0F0F11;
+  border: 1px solid #27272A;
+  border-radius: 2px;
+  padding: 4px;
+}
+
+.rich-text-editor .ql-snow .ql-picker-item {
+  color: #A1A1AA;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.rich-text-editor .ql-snow .ql-picker-item:hover {
+  color: #FFFFFF;
+  background-color: #1A1A1D;
+}
+
+/* Active/hover toolbar buttons */
+.rich-text-editor .ql-snow button:hover .ql-stroke,
+.rich-text-editor .ql-snow .ql-picker-label:hover .ql-stroke,
+.rich-text-editor .ql-snow button.ql-active .ql-stroke {
+  stroke: #007AFF;
+}
+
+.rich-text-editor .ql-snow button:hover .ql-fill,
+.rich-text-editor .ql-snow .ql-picker-label:hover .ql-fill,
+.rich-text-editor .ql-snow button.ql-active .ql-fill {
+  fill: #007AFF;
+}
+
+.rich-text-editor .ql-snow button:hover,
+.rich-text-editor .ql-snow button.ql-active {
+  color: #007AFF;
+}
+
+.rich-text-editor .ql-snow .ql-picker-label:hover,
+.rich-text-editor .ql-snow .ql-picker-label.ql-active {
+  color: #007AFF;
+}
+
+/* Code block styling */
+.rich-text-editor .ql-editor pre.ql-syntax {
+  background-color: #1A1A1D;
+  color: #32D74B;
+  border: 1px solid #27272A;
+  border-radius: 2px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+}
+
+/* Blockquote */
+.rich-text-editor .ql-editor blockquote {
+  border-left: 3px solid #007AFF;
+  padding-left: 12px;
+  color: #A1A1AA;
+}
+
+/* Links */
+.rich-text-editor .ql-editor a {
+  color: #007AFF;
+  text-decoration: underline;
+}
+
+/* Lists */
+.rich-text-editor .ql-editor ol li,
+.rich-text-editor .ql-editor ul li {
+  color: #FFFFFF;
+}
+
+/* Heading styles */
+.rich-text-editor .ql-editor h1 {
+  color: #FFFFFF;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.rich-text-editor .ql-editor h2 {
+  color: #FFFFFF;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.rich-text-editor .ql-editor h3 {
+  color: #FFFFFF;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Tooltip / link input */
+.rich-text-editor .ql-snow .ql-tooltip {
+  background-color: #0F0F11;
+  border: 1px solid #27272A;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+}
+
+.rich-text-editor .ql-snow .ql-tooltip input[type=text] {
+  background-color: #050505;
+  border: 1px solid #27272A;
+  color: #FFFFFF;
+  border-radius: 2px;
+  padding: 4px 8px;
+}
+
+.rich-text-editor .ql-snow .ql-tooltip a.ql-action::after,
+.rich-text-editor .ql-snow .ql-tooltip a.ql-remove::before {
+  color: #007AFF;
+}
+
+/* Focus ring */
+.rich-text-editor .ql-container.ql-snow:focus-within {
+  border-color: #007AFF;
+  box-shadow: 0 0 0 1px #007AFF;
+}
+
+/* Note card rendered HTML content */
+.note-content h1 { font-size: 1.5rem; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; font-family: 'IBM Plex Sans', sans-serif; }
+.note-content h2 { font-size: 1.25rem; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; font-family: 'IBM Plex Sans', sans-serif; }
+.note-content h3 { font-size: 1.1rem; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; font-family: 'IBM Plex Sans', sans-serif; }
+.note-content p { margin-bottom: 4px; }
+.note-content strong { font-weight: 700; }
+.note-content em { font-style: italic; }
+.note-content u { text-decoration: underline; }
+.note-content s { text-decoration: line-through; }
+.note-content a { color: #007AFF; text-decoration: underline; }
+.note-content ul, .note-content ol { padding-left: 1.5rem; margin-bottom: 4px; }
+.note-content li { margin-bottom: 2px; }
+.note-content blockquote { border-left: 3px solid #007AFF; padding-left: 10px; color: #A1A1AA; margin: 4px 0; }
+.note-content pre { background-color: #1A1A1D; color: #32D74B; padding: 8px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-x: auto; margin: 4px 0; }

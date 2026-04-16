@@ -2,14 +2,24 @@ import React, { useState, useEffect } from 'react';
 import { noteService } from '../services/noteService';
 import { formatApiError } from '../services/api';
 import { useToast } from '../components/ToastProvider';
-import { Plus, Pencil, Trash, MagnifyingGlass, X, NotePencil } from '@phosphor-icons/react';
+import RichTextEditor from '../components/RichTextEditor';
+import { Plus, Pencil, Trash, MagnifyingGlass, X, NotePencil, ArrowsOut } from '@phosphor-icons/react';
 import { format } from 'date-fns';
+
+// Strip HTML tags for search and preview
+const stripHtml = (html) => {
+  if (!html) return '';
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+};
 
 const Notes = () => {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [showModal, setShowModal] = useState(false);
+  const [viewingNote, setViewingNote] = useState(null);
   const [editingNote, setEditingNote] = useState(null);
   const [formData, setFormData] = useState({ title: '', content: '' });
   const toast = useToast();
@@ -33,7 +43,7 @@ const Notes = () => {
   const filteredNotes = notes.filter(n => {
     if (!search) return true;
     const q = search.toLowerCase();
-    return n.title.toLowerCase().includes(q) || (n.content && n.content.toLowerCase().includes(q));
+    return n.title.toLowerCase().includes(q) || stripHtml(n.content).toLowerCase().includes(q);
   });
 
   const handleSubmit = async (e) => {
@@ -59,6 +69,7 @@ const Notes = () => {
       try {
         await noteService.deleteNote(id);
         toast.success('Note deleted successfully');
+        setViewingNote(null);
         fetchNotes();
       } catch (err) {
         toast.error(formatApiError(err));
@@ -69,12 +80,18 @@ const Notes = () => {
   const handleEdit = (note) => {
     setEditingNote(note);
     setFormData({ title: note.title, content: note.content });
+    setViewingNote(null);
     setShowModal(true);
   };
 
   const resetForm = () => {
     setFormData({ title: '', content: '' });
     setEditingNote(null);
+  };
+
+  const getPreviewText = (content) => {
+    const text = stripHtml(content);
+    return text.length > 120 ? text.substring(0, 120) + '...' : text;
   };
 
   return (
@@ -84,7 +101,7 @@ const Notes = () => {
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-2" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>
             Notes
           </h1>
-          <p className="text-base text-[#A1A1AA]">Keep track of important information</p>
+          <p className="text-base text-[#A1A1AA]">Rich text notes with formatting support</p>
         </div>
         <button
           onClick={() => { resetForm(); setShowModal(true); }}
@@ -138,7 +155,8 @@ const Notes = () => {
             <div
               key={note._id}
               data-testid={`note-item-${note._id}`}
-              className={`bg-[#0F0F11] border border-white/10 rounded-sm p-5 hover:border-[#007AFF]/40 transition-all duration-300 group animate-fadeInUp stagger-${(i % 6) + 1}`}
+              className={`bg-[#0F0F11] border border-white/10 rounded-sm p-5 hover:border-[#007AFF]/40 transition-all duration-300 group cursor-pointer animate-fadeInUp stagger-${(i % 6) + 1}`}
+              onClick={() => setViewingNote(note)}
             >
               <div className="flex items-start justify-between mb-3">
                 <h3 className="text-base font-semibold text-white flex-1 line-clamp-2 pr-2">
@@ -146,14 +164,14 @@ const Notes = () => {
                 </h3>
                 <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 shrink-0">
                   <button
-                    onClick={() => handleEdit(note)}
+                    onClick={(e) => { e.stopPropagation(); handleEdit(note); }}
                     data-testid={`edit-note-${note._id}`}
                     className="p-1.5 text-[#007AFF] hover:bg-[#007AFF]/10 rounded-sm transition-colors"
                   >
                     <Pencil size={14} weight="duotone" />
                   </button>
                   <button
-                    onClick={() => handleDelete(note._id)}
+                    onClick={(e) => { e.stopPropagation(); handleDelete(note._id); }}
                     data-testid={`delete-note-${note._id}`}
                     className="p-1.5 text-[#FF3B30] hover:bg-[#FF3B30]/10 rounded-sm transition-colors"
                   >
@@ -161,23 +179,76 @@ const Notes = () => {
                   </button>
                 </div>
               </div>
-              <p className="text-[#A1A1AA] text-sm mb-4 line-clamp-4 whitespace-pre-wrap">
-                {note.content || 'No content'}
+              <p className="text-[#A1A1AA] text-sm mb-4 line-clamp-4">
+                {getPreviewText(note.content) || 'No content'}
               </p>
-              <div className="border-t border-white/5 pt-3">
+              <div className="border-t border-white/5 pt-3 flex items-center justify-between">
                 <p className="text-[#71717A] text-xs">
                   {format(new Date(note.updatedAt), 'MMM dd, yyyy')}
                 </p>
+                <ArrowsOut size={14} className="text-[#71717A] opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {/* Note Modal */}
+      {/* View Note Modal */}
+      {viewingNote && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-fadeIn"
+          data-testid="view-note-modal"
+          onClick={() => setViewingNote(null)}
+        >
+          <div className="bg-[#0F0F11] border border-[#27272A] rounded-sm w-full max-w-3xl max-h-[85vh] flex flex-col animate-scaleIn" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-6 border-b border-[#27272A]">
+              <h2 className="text-2xl font-bold text-white truncate flex-1 pr-4" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>
+                {viewingNote.title}
+              </h2>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={() => handleEdit(viewingNote)}
+                  data-testid="view-edit-note-button"
+                  className="flex items-center gap-1.5 px-3 py-2 text-[#007AFF] hover:bg-[#007AFF]/10 rounded-sm transition-colors text-sm font-medium"
+                >
+                  <Pencil size={16} weight="duotone" />
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(viewingNote._id)}
+                  data-testid="view-delete-note-button"
+                  className="flex items-center gap-1.5 px-3 py-2 text-[#FF3B30] hover:bg-[#FF3B30]/10 rounded-sm transition-colors text-sm font-medium"
+                >
+                  <Trash size={16} weight="duotone" />
+                  Delete
+                </button>
+                <button
+                  onClick={() => setViewingNote(null)}
+                  className="p-2 text-[#71717A] hover:text-white transition-colors"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+            <div className="p-6 overflow-y-auto flex-1">
+              <div
+                className="note-content text-[#A1A1AA] text-sm leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: viewingNote.content || '<p>No content</p>' }}
+              />
+            </div>
+            <div className="px-6 py-3 border-t border-[#27272A]">
+              <p className="text-[#71717A] text-xs">
+                Last updated: {format(new Date(viewingNote.updatedAt), 'MMMM dd, yyyy hh:mm a')}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Create/Edit Note Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-fadeIn" data-testid="note-modal" onClick={() => { setShowModal(false); resetForm(); }}>
-          <div className="bg-[#0F0F11] border border-[#27272A] rounded-sm w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-scaleIn" onClick={e => e.stopPropagation()}>
+          <div className="bg-[#0F0F11] border border-[#27272A] rounded-sm w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-scaleIn" onClick={e => e.stopPropagation()}>
             <div className="p-6">
               <h2 className="text-2xl font-bold text-white mb-6" style={{ fontFamily: 'IBM Plex Sans, sans-serif' }}>
                 {editingNote ? 'Edit Note' : 'Add New Note'}
@@ -198,11 +269,9 @@ const Notes = () => {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-[0.15em] text-[#71717A] mb-2">Content</label>
-                  <textarea
+                  <RichTextEditor
                     value={formData.content}
-                    onChange={(e) => setFormData({...formData, content: e.target.value})}
-                    data-testid="note-content-input"
-                    className="w-full px-4 py-3 bg-[#050505] border border-[#27272A] rounded-sm text-white focus:outline-none focus:ring-1 focus:ring-[#007AFF] min-h-[250px] resize-y transition-colors"
+                    onChange={(val) => setFormData({...formData, content: val})}
                     placeholder="Write your notes here..."
                   />
                 </div>
