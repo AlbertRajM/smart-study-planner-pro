@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { taskService } from '../services/taskService';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, startOfWeek, endOfWeek } from 'date-fns';
 import { CaretLeft, CaretRight, CheckCircle } from '@phosphor-icons/react';
@@ -9,27 +9,30 @@ const CalendarPage = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
 
-  useEffect(() => {
-    const fetchTasks = async () => {
-      try {
-        const data = await taskService.getTasks();
-        setTasks(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchTasks();
+  const fetchTasks = useCallback(async () => {
+    try {
+      const data = await taskService.getTasks();
+      setTasks(data);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const monthStart = startOfMonth(currentMonth);
-  const monthEnd = endOfMonth(currentMonth);
-  const calendarStart = startOfWeek(monthStart);
-  const calendarEnd = endOfWeek(monthEnd);
-  const calendarDays = eachDayOfInterval({ start: calendarStart, end: calendarEnd });
+  useEffect(() => {
+    fetchTasks();
+  }, [fetchTasks]);
 
-  const getTasksForDate = (date) => tasks.filter(task => isSameDay(new Date(task.dueDate), date));
+  const calendarDays = useMemo(() => {
+    const monthStart = startOfMonth(currentMonth);
+    const monthEnd = endOfMonth(currentMonth);
+    const calStart = startOfWeek(monthStart);
+    const calEnd = endOfWeek(monthEnd);
+    return eachDayOfInterval({ start: calStart, end: calEnd });
+  }, [currentMonth]);
+
+  const getTasksForDate = useCallback((date) => tasks.filter(task => isSameDay(new Date(task.dueDate), date)), [tasks]);
   const selectedDateTasks = getTasksForDate(selectedDate);
 
   return (
@@ -84,7 +87,8 @@ const CalendarPage = () => {
 
           {/* Calendar days */}
           <div className="grid grid-cols-7 gap-1">
-            {calendarDays.map((day, index) => {
+            {calendarDays.map((day) => {
+              const dayKey = format(day, 'yyyy-MM-dd');
               const dayTasks = getTasksForDate(day);
               const isCurrentMonth = isSameMonth(day, currentMonth);
               const isSelected = isSameDay(day, selectedDate);
@@ -93,9 +97,9 @@ const CalendarPage = () => {
 
               return (
                 <button
-                  key={index}
+                  key={dayKey}
                   onClick={() => setSelectedDate(day)}
-                  data-testid={`calendar-day-${format(day, 'yyyy-MM-dd')}`}
+                  data-testid={`calendar-day-${dayKey}`}
                   className={`
                     aspect-square p-1 rounded-sm border transition-all duration-200 relative flex flex-col items-center justify-start pt-1.5
                     ${isSelected
@@ -111,9 +115,9 @@ const CalendarPage = () => {
                   <span className="text-sm font-medium">{format(day, 'd')}</span>
                   {dayTasks.length > 0 && (
                     <div className="flex gap-0.5 mt-1">
-                      {dayTasks.slice(0, 3).map((t, i) => (
+                      {dayTasks.slice(0, 3).map((t) => (
                         <div
-                          key={i}
+                          key={t._id}
                           className={`w-1.5 h-1.5 rounded-full ${
                             isSelected ? 'bg-white' :
                             t.completed ? 'bg-[#32D74B]' :
