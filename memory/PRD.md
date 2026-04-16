@@ -35,6 +35,8 @@ Full-stack web application for study management with Node.js/Express backend, Re
 - [x] Study Planner with search, filter, sort, CRUD UI
 - [x] Calendar with monthly view, task indicators, selected date panel
 - [x] Notes page with grid layout, search, CRUD modals
+- [x] **Rich Text Editor (react-quill-new / Quill 2.0)** with dark theme
+- [x] Note view modal with rendered HTML content
 - [x] Profile page with info display and edit form
 - [x] Settings page with theme toggle and notification toggle
 - [x] Custom toast notification system
