@@ -1,0 +1,94 @@
+{
+  "theme": "DARK",
+  "archetype": "Archetype 2: The Performance Pro (Adapted for Academic Focus/Productivity)",
+  "design_philosophy": "Tactical Minimalism. A command-center for studying. High-contrast, strictly functional, relying on sharp geometry, precision, and zero distractions. Every pixel serves to organize information clearly.",
+  "colors": {
+    "background": {
+      "default": "#050505",
+      "surface": "#0F0F11",
+      "surface_elevated": "#1A1A1D"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "brand": {
+      "primary": "#007AFF",
+      "primary_hover": "#3395FF",
+      "accent_blaze": "#FF3B30",
+      "success": "#32D74B",
+      "warning": "#FFD60A"
+    },
+    "border": {
+      "default": "#27272A",
+      "focus": "#007AFF",
+      "subtle": "rgba(255, 255, 255, 0.05)"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "heading": "IBM Plex Sans, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl font-bold tracking-tighter",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-base leading-relaxed text-secondary",
+      "small": "text-sm text-secondary",
+      "overline": "text-xs font-semibold uppercase tracking-[0.2em] text-muted"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Emphasize generous gaps in dashboard views (gap-6, p-6). Avoid cramping widgets.",
+    "grid_system": "The 'Control Room' Grid. Base grid-cols-1 md:grid-cols-3 lg:grid-cols-4, tight gaps (gap-4/6). Ensure full height utilization (h-full).",
+    "sidebar": "Fixed left sidebar on desktop (w-64), hidden behind hamburger on mobile. High contrast borders (border-r border-[#27272A]). Background should be solid #050505.",
+    "card_style": "Grid Borders ('Technical Look'): 1px subtle borders (border-white/10), flat background (bg-[#0F0F11]), sharp corners (rounded-none or max rounded-sm). No soft shadows."
+  },
+  "components": {
+    "buttons": "Flat, sharp (rounded-sm). Primary buttons use brand color (bg-[#007AFF] text-white). Hover state must be lighter hue.",
+    "inputs": "Flat surfaces (bg-[#050505]), 1px border (border-[#27272A]), focus:ring-1 focus:ring-[#007AFF].",
+    "tables": "Grid-style tables. Subtle border-b on rows. Overline styling for column headers.",
+    "modals": "Backdrop blur (backdrop-blur-md bg-black/60), solid modal background (bg-[#0F0F11]), 1px border (#27272A).",
+    "charts": "Recharts. Dark tooltips. Use brand blue and success green for active data. Hide grid lines or make them extremely faint (stroke-white/5).",
+    "calendar": "Shadcn Calendar heavily customized. Dark backgrounds, sharp borders. Current day highlighted with pure white border or brand blue background."
+  },
+  "motion": {
+    "hover": "Subtle color shifts (transition-colors duration-200). Text color must remain readable on hover.",
+    "page_transition": "Staggered fade-in for dashboard widgets.",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "images": {
+    "hero_login": {
+      "url": "https://images.unsplash.com/photo-1768527858342-037cff722276?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjBuZW9uJTIwZ2VvbWV0cmljJTIwbGluZXN8ZW58MHx8fHwxNzc2MzA2NjkyfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract grid pattern with glowing lines for Login/Register split screen background. Overlay with bg-black/50."
+    },
+    "placeholder_empty_state": {
+      "url": "https://images.unsplash.com/photo-1713006615995-acc452dde2e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBzdHVkZW50JTIwc3R1ZHlpbmclMjBkYXJrfGVufDB8fHx8MTc3NjMwNjY4MXww&ixlib=rb-4.1.0&q=85",
+      "description": "Student working at desk. Use for empty states (e.g., 'No tasks yet') with a heavy dark overlay or mask."
+    }
+  },
+  "icons": {
+    "library": "Phosphor Icons",
+    "package": "@phosphor-icons/react",
+    "style": "Duotone or bold weights to stand out against dark backgrounds."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure pure white text on deep grey backgrounds meets APCA/WCAG standards.",
+    "focus": "All interactive elements must have clear focus rings.",
+    "testing": "CRITICAL: All interactive and key informational elements MUST include data-testid (e.g., data-testid='login-button', data-testid='task-list-item')."
+  },
+  "instructions_to_main_agent": [
+    "Install and use @phosphor-icons/react for all iconography.",
+    "Shadcn components must be customized for the 'Tactical Minimalism' theme: override rounded-md with rounded-sm, remove box-shadows entirely, and rely on 1px borders (border-white/10) for component depth.",
+    "For the 'Overview Page', create central metrics overview panels with dark backgrounds and glowing accents (using border colors or subtle box-shadows for KPIs).",
+    "Use standard Tailwind HTML tags for structural layout (grid/flex). Only use Shadcn for interactive components (dropdowns, dialogs, forms).",
+    "Do NOT use 'Inter' for Headings. Use 'IBM Plex Sans'. Inter is fine for body text.",
+    "Build the dashboard layout with a 'Command Center' feel: fixed sidebar, header for user profile/global search, and a robust grid for widgets.",
+    "All forms MUST use Shadcn Form, Input, and Select components (customized to dark mode).",
+    "Ensure 'data-testid' is added to every form submission, button, and navigation link."
+  ]
+}
