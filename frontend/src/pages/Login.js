@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { formatApiError } from '../services/api';
+import { useToast } from '../components/ToastProvider';
 import { EnvelopeSimple, Lock } from '@phosphor-icons/react';
 
 const Login = () => {
@@ -11,6 +12,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,6 +21,7 @@ const Login = () => {
 
     try {
       await login(email, password);
+      toast.success('Welcome back!');
       navigate('/dashboard');
     } catch (err) {
       setError(formatApiError(err));
