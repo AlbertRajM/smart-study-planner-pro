@@ -198,7 +198,7 @@ async def get_tasks(filter: Optional[str] = Query(None), sort: Optional[str] = Q
     sort_key = [("dueDate", 1)]
     if sort == "priority":
         sort_key = [("priority", -1), ("dueDate", 1)]
-    cursor = db.tasks.find(query).sort(sort_key)
+    cursor = db.tasks.find(query).sort(sort_key).limit(200)
     tasks = []
     async for task in cursor:
         tasks.append(serialize_doc(task))
@@ -246,7 +246,7 @@ async def delete_task(task_id: str, user: dict = Depends(get_current_user)):
 # ─── Note Routes ───
 @app.get("/api/notes")
 async def get_notes(user: dict = Depends(get_current_user)):
-    cursor = db.notes.find({"userId": user["_id"]}).sort("updatedAt", -1)
+    cursor = db.notes.find({"userId": user["_id"]}).sort("updatedAt", -1).limit(200)
     notes = []
     async for note in cursor:
         notes.append(serialize_doc(note))
